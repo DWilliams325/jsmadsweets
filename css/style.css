@@ -256,6 +256,26 @@ section { padding: 60px 0; }
   margin: -4px 0 0;
 }
 
+.price-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.price-list .price {
+  margin: 0;
+  text-align: right;
+}
+
+.shop-status { text-align: center; }
+
 /* Makes the whole card clickable via the single existing card link, not just the visible button */
 .card-body .btn::after {
   content: '';
