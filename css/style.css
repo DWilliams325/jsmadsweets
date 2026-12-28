@@ -483,3 +483,8 @@ section { padding: 60px 0; }
 }
 
 .page-banner h1 { margin: 0; }
+
+/* ===== Privacy and accessibility pages ===== */
+.legal-text { max-width: 720px; }
+
+.legal-text h2 { margin-top: 1.4em; }
