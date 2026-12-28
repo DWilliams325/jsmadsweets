@@ -104,6 +104,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     jumpNav.hidden = false;
 
+    // Hidden visually, but still announced by screen readers.
+    // This moves the page up, so it has to happen before scrolling to a section.
+    statusEl.textContent = 'Menu loaded. Items: ' + items.length + '.';
+    statusEl.className = 'visually-hidden';
+
     // The sections don't exist yet when the browser first handles a link like shop.html#cookies.
     var linked = categories.find(function (c) { return '#' + c.id === window.location.hash; });
     var target = linked && document.getElementById(linked.id);
@@ -118,9 +123,6 @@ document.addEventListener('DOMContentLoaded', function () {
     .then(function (data) {
       if (!data.items.length) throw new Error('No items returned');
       showCategories(data.items);
-      // Hidden visually, but still announced by screen readers.
-      statusEl.textContent = 'Menu loaded. Items: ' + data.items.length + '.';
-      statusEl.className = 'visually-hidden';
     })
     .catch(function (error) {
       console.error(error);
