@@ -47,6 +47,12 @@
         <input type="hidden" name="_subject" value="New Order Request - J's MAD Sweets">
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
+        <div class="form-group" id="product-group" hidden>
+          <label for="product">Your Item</label>
+          <input type="text" id="product" name="Shop Item" readonly disabled>
+          <p class="form-hint">Changed your mind? <a href="shop.html">Pick a different item</a>.</p>
+        </div>
+
         <div class="form-group">
           <label for="item-type">Item Type</label>
           <select id="item-type" name="Item Type" required>
@@ -55,6 +61,7 @@
             <option value="Cookies">Cookies</option>
             <option value="Cupcakes">Cupcakes</option>
             <option value="Brownies">Brownies</option>
+            <option value="Other">Other</option>
           </select>
         </div>
 
