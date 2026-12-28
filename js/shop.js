@@ -47,7 +47,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var img = element('img');
     img.src = item.image || (type ? type.image : 'images/logo.png');
-    img.alt = item.name + " by J's MAD Sweets";
+    // Stock photos don't show the actual item, so they're decorative.
+    img.alt = item.image ? item.name + " by J's MAD Sweets" : '';
     img.loading = 'lazy';
     card.appendChild(img);
 
@@ -57,6 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (item.description) body.appendChild(element('p', '', item.description));
 
     var link = element('a', 'btn btn-outline', 'Order Now');
+    link.appendChild(element('span', 'visually-hidden', ': ' + item.name));
     link.href = 'order.html?item=' + encodeURIComponent(type ? type.value : 'Other') +
       '&product=' + encodeURIComponent(item.name);
     body.appendChild(link);
@@ -75,7 +77,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var cards = document.createDocumentFragment();
       data.items.forEach(function (item) { cards.appendChild(buildCard(item)); });
       grid.appendChild(cards);
-      statusEl.hidden = true;
+      // Hidden visually, but still announced by screen readers.
+      statusEl.textContent = 'Menu loaded. Items: ' + data.items.length + '.';
+      statusEl.className = 'visually-hidden';
     })
     .catch(function (error) {
       console.error(error);
