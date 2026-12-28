@@ -276,6 +276,38 @@ section { padding: 60px 0; }
 
 .shop-status { text-align: center; }
 
+.shop-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.shop-jump[hidden] { display: none; }
+
+.shop-jump a {
+  padding: 0.4em 1.1em;
+  border: 2px solid var(--color-teal);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-brown);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shop-jump a:hover { background: var(--color-teal); }
+
+.shop-category {
+  padding: 0;
+  scroll-margin-top: 100px; /* clears the sticky header */
+}
+
+.shop-category + .shop-category { margin-top: 56px; }
+
+/* auto-fill keeps cards the same size when a category has only one or two items */
+.shop-category .card-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
 /* Makes the whole card clickable via the single existing card link, not just the visible button */
 .card-body .btn::after {
   content: '';

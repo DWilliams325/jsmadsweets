@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-  var grid = document.getElementById('shop-items');
+  var container = document.getElementById('shop-items');
+  var jumpNav = document.getElementById('shop-jump');
   var statusEl = document.getElementById('shop-status');
-  if (!grid || !statusEl) return;
+  if (!container || !jumpNav || !statusEl) return;
 
   // Matches Square item names to the order form's item types. Cupcake must come before cake.
   var itemTypes = [
@@ -10,6 +11,19 @@ document.addEventListener('DOMContentLoaded', function () {
     { match: /cookie/i, value: 'Cookies', image: 'images/jsmadz_cookies.png' },
     { match: /brownie/i, value: 'Brownies', image: 'images/jsmadz_brownie.png' }
   ];
+
+  // Page sections in display order. Items that match no type go in More Treats.
+  var categories = [
+    { id: 'cakes', title: 'Cakes', type: 'Cake' },
+    { id: 'cupcakes', title: 'Cupcakes', type: 'Cupcakes' },
+    { id: 'cookies', title: 'Cookies', type: 'Cookies' },
+    { id: 'brownies', title: 'Brownies', type: 'Brownies' },
+    { id: 'more-treats', title: 'More Treats', type: 'Other' }
+  ];
+
+  function findType(item) {
+    return itemTypes.find(function (t) { return t.match.test(item.name); });
+  }
 
   // Text always goes in through textContent, so catalog text can't inject HTML.
   function element(tag, className, text) {
@@ -42,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function buildCard(item) {
-    var type = itemTypes.find(function (t) { return t.match.test(item.name); });
+    var type = findType(item);
     var card = element('div', 'card');
 
     var img = element('img');
@@ -65,6 +79,36 @@ document.addEventListener('DOMContentLoaded', function () {
     return card;
   }
 
+  // Categories with no items get no section and no link.
+  function showCategories(items) {
+    categories.forEach(function (category) {
+      var matches = items.filter(function (item) {
+        var type = findType(item);
+        return (type ? type.value : 'Other') === category.type;
+      });
+      if (!matches.length) return;
+
+      var section = element('section', 'shop-category');
+      section.id = category.id;
+      section.appendChild(element('h2', '', category.title));
+      var grid = element('div', 'card-grid');
+      matches.forEach(function (item) { grid.appendChild(buildCard(item)); });
+      section.appendChild(grid);
+      container.appendChild(section);
+
+      var link = element('a', '', category.title);
+      link.href = '#' + category.id;
+      jumpNav.appendChild(link);
+    });
+    jumpNav.hidden = false;
+    statusEl.hidden = true;
+
+    // The sections don't exist yet when the browser first handles a link like shop.html#cookies.
+    var linked = categories.find(function (c) { return '#' + c.id === window.location.hash; });
+    var target = linked && document.getElementById(linked.id);
+    if (target) target.scrollIntoView();
+  }
+
   fetch('/api/prices')
     .then(function (response) {
       if (!response.ok) throw new Error('Prices request failed: ' + response.status);
@@ -72,10 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     .then(function (data) {
       if (!data.items.length) throw new Error('No items returned');
-      var cards = document.createDocumentFragment();
-      data.items.forEach(function (item) { cards.appendChild(buildCard(item)); });
-      grid.appendChild(cards);
-      statusEl.hidden = true;
+      showCategories(data.items);
     })
     .catch(function (error) {
       console.error(error);
