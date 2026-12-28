@@ -13,18 +13,20 @@
 </head>
 <body>
 
+<a href="#main" class="skip-link">Skip to main content</a>
+
 <header class="site-header">
-  <nav class="nav-bar">
+  <nav class="nav-bar" aria-label="Main">
     <a href="index.html" class="brand">
-      <img src="images/logo.png" alt="J's MAD Sweets logo">
+      <img src="images/logo.png" alt="">
       <span>J's MAD Sweets</span>
     </a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="about.html" class="active" aria-current="page">About</a></li>
       <li><a href="shop.html">Shop</a></li>
       <li><a href="gallery.html">Gallery</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -33,7 +35,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="page-banner">
     <div class="container">
       <h1>How It All Started</h1>
@@ -42,7 +44,7 @@
 
   <section>
     <div class="container about-grid">
-      <img src="images/jessica_image.jpg" alt="Image of Jessica Woods">
+      <img src="images/jessica_image.jpg" alt="Jessica Woods, the baker behind J's MAD Sweets">
       <div>
         <h2>A MAD idea, born in 2020</h2>
         <p>In 2020, life changed for all of us. At the time, I was a single mom of three amazing kids, and we were home together every day. I started looking for a way to bring in a little extra money for my family &mdash; and baking was the thing that kept us busy, happy and a little bit MAD.</p>
@@ -85,30 +87,32 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h3>J's MAD Sweets</h3>
+        <h2>J's MAD Sweets</h2>
         <p>Cakes, cookies, cupcakes, brownies and more &mdash; handcrafted in Fort Wayne, IN since 2020.</p>
       </div>
       <div>
-        <h3>Quick Links</h3>
+        <h2>Quick Links</h2>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="shop.html">Shop</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
       <div>
-        <h3>Contact</h3>
+        <h2>Contact</h2>
         <ul class="footer-links">
           <li><a href="mailto:JsMADSweets@gmail.com">JsMADSweets@gmail.com</a></li>
           <li>Fort Wayne, IN</li>
         </ul>
       </div>
       <div>
-        <h3>Follow Along</h3>
+        <h2>Follow Along</h2>
         <ul class="social-links">
-          <li><a href="https://www.facebook.com/JsMADSweets" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a></li>
+          <li><a href="https://www.facebook.com/JsMADSweets" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
     </div>
