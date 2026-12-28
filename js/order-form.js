@@ -12,6 +12,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Shows the exact item picked on the shop page. A disabled field isn't submitted.
+  // Flavor is optional then, because the item name usually says it.
+  function setProduct(name) {
+    var productInput = document.getElementById('product');
+    var flavorInput = document.getElementById('flavor');
+    if (!productInput || !flavorInput) return;
+    productInput.value = name;
+    productInput.disabled = !name;
+    document.getElementById('product-group').hidden = !name;
+    flavorInput.required = !name;
+    flavorInput.placeholder = name ? 'Optional: any flavor changes or requests' : flavorPlaceholder;
+  }
+
+  var flavorPlaceholder = document.getElementById('flavor') ? document.getElementById('flavor').placeholder : '';
+  setProduct(params.get('product') || '');
+
   var dateInput = document.getElementById('needed-by');
   if (dateInput) {
     dateInput.min = new Date().toISOString().split('T')[0];
@@ -36,6 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (response) {
         if (response.ok) {
           form.reset();
+          setProduct('');
           statusEl.textContent = "Thanks! Your order request has been sent — we'll be in touch soon to confirm details.";
           statusEl.className = 'form-status success';
         } else {

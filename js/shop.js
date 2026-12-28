@@ -57,7 +57,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (item.description) body.appendChild(element('p', '', item.description));
 
     var link = element('a', 'btn btn-outline', 'Order Now');
-    link.href = 'order.html' + (type ? '?item=' + encodeURIComponent(type.value) : '');
+    link.href = 'order.html?item=' + encodeURIComponent(type ? type.value : 'Other') +
+      '&product=' + encodeURIComponent(item.name);
     body.appendChild(link);
 
     card.appendChild(body);
