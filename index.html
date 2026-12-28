@@ -13,17 +13,19 @@
 </head>
 <body>
 
+<a href="#main" class="skip-link">Skip to main content</a>
+
 <header class="site-header">
-  <nav class="nav-bar">
+  <nav class="nav-bar" aria-label="Main">
     <a href="index.html" class="brand">
-      <img src="images/logo.png" alt="J's MAD Sweets logo">
+      <img src="images/logo.png" alt="">
       <span>J's MAD Sweets</span>
     </a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="shop.html">Shop</a></li>
       <li><a href="gallery.html">Gallery</a></li>
@@ -33,7 +35,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero">
     <div class="container">
       <div class="hero-copy">
@@ -44,7 +46,7 @@
         <a href="about.html" class="btn btn-outline">Our Story</a>
       </div>
       <div class="hero-image">
-        <img src="images/jsmadz_cake.png" alt="Custom cake by J's MAD Sweets">
+        <img src="images/jsmadz_cake.png" alt="Round cake with white frosting, a United States Navy emblem on top, and navy and gold piped borders">
       </div>
     </div>
   </section>
@@ -57,39 +59,39 @@
       </div>
       <div class="card-grid">
         <div class="card">
-          <img src="images/jsmadz_cake.png" alt="Custom cake by J's MAD Sweets">
+          <img src="images/jsmadz_cake.png" alt="Round cake with white frosting, a United States Navy emblem on top, and navy and gold piped borders">
           <div class="card-body">
             <h3>Custom Cakes</h3>
             <p class="price" data-price-for="Cake">Contact us for price</p>
             <p>Layered, filled and decorated to match your celebration.</p>
-            <a href="order.html?item=Cake" class="btn btn-outline">Order Now</a>
+            <a href="order.html?item=Cake" class="btn btn-outline">Order Now<span class="visually-hidden">: Custom Cakes</span></a>
           </div>
         </div>
         <div class="card">
-          <img src="images/jsmadz_cookies.png" alt="Cookies by J's MAD Sweets">
+          <img src="images/jsmadz_cookies.png" alt="Chocolate chip cookies, each wrapped in a clear bag">
           <div class="card-body">
             <h3>Cookies</h3>
             <p class="price" data-price-for="Cookies">Contact us for price</p>
             <p>Soft-baked and packed with flavor, sold by the dozen.</p>
-            <a href="order.html?item=Cookies" class="btn btn-outline">Order Now</a>
+            <a href="order.html?item=Cookies" class="btn btn-outline">Order Now<span class="visually-hidden">: Cookies</span></a>
           </div>
         </div>
         <div class="card">
-          <img src="images/jsmadz_cupcakes.png" alt="Cupcakes by J's MAD Sweets">
+          <img src="images/jsmadz_cupcakes.png" alt="Vanilla cupcakes with swirled white frosting in red wrappers">
           <div class="card-body">
             <h3>Cupcakes</h3>
             <p class="price" data-price-for="Cupcakes">Contact us for price</p>
             <p>Bite-sized favorites in a rainbow of flavors, sold by the dozen.</p>
-            <a href="order.html?item=Cupcakes" class="btn btn-outline">Order Now</a>
+            <a href="order.html?item=Cupcakes" class="btn btn-outline">Order Now<span class="visually-hidden">: Cupcakes</span></a>
           </div>
         </div>
         <div class="card">
-          <img src="images/jsmadz_brownie.png" alt="Brownies by J's MAD Sweets">
+          <img src="images/jsmadz_brownie.png" alt="Chocolate brownie drizzled with pink and red icing and topped with sprinkles">
           <div class="card-body">
             <h3>Brownies</h3>
             <p class="price" data-price-for="Brownies">Contact us for price</p>
             <p>Rich, fudgy squares — the treat that started it all.</p>
-            <a href="order.html?item=Brownies" class="btn btn-outline">Order Now</a>
+            <a href="order.html?item=Brownies" class="btn btn-outline">Order Now<span class="visually-hidden">: Brownies</span></a>
           </div>
         </div>
       </div>
@@ -98,7 +100,7 @@
 
   <section>
     <div class="container about-grid">
-      <img src="images/jessica_image.jpg" alt="Image of Jessica Woods">
+      <img src="images/jessica_image.jpg" alt="Jessica Woods, the baker behind J's MAD Sweets">
       <div>
         <h2>Meet the Baker</h2>
         <p>J's MAD Sweets started in 2020, when a single mom of three amazing kids started baking to make a little extra money for her family. What began at home has grown into a bakery built on care, creativity and a whole lot of MADness for sweets.</p>
@@ -112,11 +114,11 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h3>J's MAD Sweets</h3>
+        <h2>J's MAD Sweets</h2>
         <p>Cakes, cookies, cupcakes, brownies and more &mdash; handcrafted in Fort Wayne, IN since 2020.</p>
       </div>
       <div>
-        <h3>Quick Links</h3>
+        <h2>Quick Links</h2>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -128,16 +130,16 @@
         </ul>
       </div>
       <div>
-        <h3>Contact</h3>
+        <h2>Contact</h2>
         <ul class="footer-links">
           <li><a href="mailto:JsMADSweets@gmail.com">JsMADSweets@gmail.com</a></li>
           <li>Fort Wayne, IN</li>
         </ul>
       </div>
       <div>
-        <h3>Follow Along</h3>
+        <h2>Follow Along</h2>
         <ul class="social-links">
-          <li><a href="https://www.facebook.com/JsMADSweets" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a></li>
+          <li><a href="https://www.facebook.com/JsMADSweets" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
     </div>

@@ -61,7 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var img = element('img');
     img.src = item.image || (type ? type.image : 'images/logo.png');
-    img.alt = item.name + " by J's MAD Sweets";
+    // Stock photos don't show the actual item, so they're decorative.
+    img.alt = item.image ? item.name + " by J's MAD Sweets" : '';
     img.loading = 'lazy';
     card.appendChild(img);
 
@@ -71,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (item.description) body.appendChild(element('p', '', item.description));
 
     var link = element('a', 'btn btn-outline', 'Order Now');
+    link.appendChild(element('span', 'visually-hidden', ': ' + item.name));
     link.href = 'order.html?item=' + encodeURIComponent(type ? type.value : 'Other') +
       '&product=' + encodeURIComponent(item.name);
     body.appendChild(link);
@@ -101,7 +103,6 @@ document.addEventListener('DOMContentLoaded', function () {
       jumpNav.appendChild(link);
     });
     jumpNav.hidden = false;
-    statusEl.hidden = true;
 
     // The sections don't exist yet when the browser first handles a link like shop.html#cookies.
     var linked = categories.find(function (c) { return '#' + c.id === window.location.hash; });
@@ -117,6 +118,9 @@ document.addEventListener('DOMContentLoaded', function () {
     .then(function (data) {
       if (!data.items.length) throw new Error('No items returned');
       showCategories(data.items);
+      // Hidden visually, but still announced by screen readers.
+      statusEl.textContent = 'Menu loaded. Items: ' + data.items.length + '.';
+      statusEl.className = 'visually-hidden';
     })
     .catch(function (error) {
       console.error(error);

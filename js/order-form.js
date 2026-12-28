@@ -22,7 +22,8 @@ document.addEventListener('DOMContentLoaded', function () {
     productInput.disabled = !name;
     document.getElementById('product-group').hidden = !name;
     flavorInput.required = !name;
-    flavorInput.placeholder = name ? 'Optional: any flavor changes or requests' : flavorPlaceholder;
+    document.getElementById('flavor-optional').hidden = !name;
+    flavorInput.placeholder = name ? 'Any flavor changes or requests' : flavorPlaceholder;
   }
 
   var flavorPlaceholder = document.getElementById('flavor') ? document.getElementById('flavor').placeholder : '';
@@ -34,15 +35,74 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var form = document.getElementById('order-form');
+  var messagesEl = document.getElementById('order-form-messages');
   var statusEl = document.getElementById('order-form-status');
+  var errorEl = document.getElementById('order-form-error');
   if (!form) return;
+
+  // Progress and success go in the polite status region, failures in the alert region.
+  function showMessage(text, type) {
+    statusEl.textContent = type === 'error' ? '' : text;
+    errorEl.textContent = type === 'error' ? text : '';
+    messagesEl.className = 'form-status' + (type ? ' ' + type : '');
+  }
+
+  function errorText(field) {
+    if (field.validity.valueMissing) return field.dataset.error;
+    if (field.validity.typeMismatch) return 'Enter an email address like name@example.com.';
+    if (field.validity.rangeUnderflow) return 'Choose a later date.';
+    return field.validationMessage;
+  }
+
+  // Shows or clears the message under a field and links it to the field for screen readers.
+  function checkField(field) {
+    var errorId = field.id + '-error';
+    var error = document.getElementById(errorId);
+    if (field.validity.valid) {
+      if (error) error.remove();
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      return true;
+    }
+    if (!error) {
+      error = document.createElement('p');
+      error.id = errorId;
+      error.className = 'field-error';
+      field.insertAdjacentElement('afterend', error);
+    }
+    error.textContent = errorText(field);
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', errorId);
+    return false;
+  }
+
+  // The browser's own pop-up messages disappear after a few seconds, so show lasting ones instead.
+  form.noValidate = true;
+  var checkedFields = Array.from(form.querySelectorAll('[data-error]'));
+  checkedFields.forEach(function (field) {
+    field.addEventListener('input', function () {
+      if (field.hasAttribute('aria-invalid')) checkField(field);
+    });
+  });
+
+  var sending = false;
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
+
+    var invalid = checkedFields.filter(function (field) { return !checkField(field); });
+    if (invalid.length) {
+      showMessage('Please fix the highlighted fields and submit again.', 'error');
+      invalid[0].focus();
+      return;
+    }
+
+    // Not disabled while sending, because that would drop keyboard focus.
     var submitBtn = form.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    statusEl.textContent = 'Sending your order...';
-    statusEl.className = 'form-status';
+    sending = true;
+    submitBtn.setAttribute('aria-disabled', 'true');
+    showMessage('Sending your order...');
 
     fetch(form.action, {
       method: 'POST',
@@ -53,8 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (response.ok) {
           form.reset();
           setProduct('');
-          statusEl.textContent = "Thanks! Your order request has been sent — we'll be in touch soon to confirm details.";
-          statusEl.className = 'form-status success';
+          showMessage("Thanks! Your order request has been sent — we'll be in touch soon to confirm details.", 'success');
         } else {
           return response.json().then(function (data) {
             var message = (data && data.errors)
@@ -65,11 +124,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       })
       .catch(function () {
-        statusEl.textContent = 'Sorry, something went wrong sending your order. Please email us directly at JsMADSweets@gmail.com.';
-        statusEl.className = 'form-status error';
+        showMessage('Sorry, something went wrong sending your order. Please email us directly at JsMADSweets@gmail.com.', 'error');
       })
       .finally(function () {
-        submitBtn.disabled = false;
+        sending = false;
+        submitBtn.removeAttribute('aria-disabled');
       });
   });
 });
